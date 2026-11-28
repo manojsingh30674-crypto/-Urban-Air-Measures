@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Air Quality Assistant</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">🌿 Air<span>Wise</span></div>
+  <div class="nav-right">
+    <span class="live"><i></i> LIVE MONITORING</span>
+    <button onclick="loadCity('Lucknow')">My City</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">BREATHE BETTER. LIVE BETTER.</p>
+      <h1>Urban Air Quality<br><span>Assistant</span></h1>
+      <p class="subtitle">Understand your air. Protect your health.</p>
+    </div>
+    <div class="hero-icon">🌍</div>
+  </section>
+
+  <section class="search-box">
+    <input id="cityInput" type="text"
+      placeholder="Enter city name (e.g. Delhi, Mumbai, Lucknow)"
+      onkeydown="if(event.key==='Enter') searchCity()">
+    <button onclick="searchCity()">Search City →</button>
+  </section>
+
+  <div id="status" class="status">Loading air quality data...</div>
+
+  <section class="location-row">
+    <div>
+      <p class="muted">CURRENT LOCATION</p>
+      <h2 id="cityName">Lucknow, India</h2>
+      <p id="updated">Fetching latest data...</p>
+    </div>
+    <div class="weather">
+      <span>🌤️</span>
+      <div>
+        <h2 id="temperature">--°C</h2>
+        <p id="humidity">Humidity: --%</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dashboard">
+
+    <div class="card aqi-card">
+      <p class="card-title">AIR QUALITY INDEX</p>
+      <div class="aqi-number" id="aqi">--</div>
+      <div class="aqi-status" id="aqiStatus">Loading...</div>
+      <div class="aqi-bar">
+        <div id="aqiFill"></div>
+      </div>
+      <p class="small" id="aqiDescription">
+        Air quality information will appear here.
+      </p>
+      <p class="small">US AQI scale · Model-based estimate</p>
+    </div>
+
+    <div class="card pollutant-card">
+      <p class="card-title">POLLUTANT LEVELS</p>
+      <div id="pollutants" class="pollutants">
+        Loading pollutant levels...
+      </div>
+    </div>
+
+  </section>
+
+  <section class="card recommendation">
+    <div class="recommend-heading">
+      <div>
+        <p class="card-title">SMART HEALTH ASSISTANT</p>
+        <h2>Personalized Recommendations</h2>
+      </div>
+      <span class="health-icon">🩺</span>
+    </div>
+    <div id="recommendations">
+      Analyzing current air quality...
+    </div>
+  </section>
+
+  <section class="card forecast">
+    <p class="card-title">UPCOMING AIR QUALITY</p>
+    <h2>Hourly AQI Forecast</h2>
+    <div id="forecast" class="forecast-list">
+      Loading forecast...
+    </div>
+  </section>
+
+  <footer>
+    <p>🌿 AirWise – Urban Air Quality Assistant</p>
+    <p>Environmental data by Open-Meteo · For awareness, not medical advice.</p>
+  </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
